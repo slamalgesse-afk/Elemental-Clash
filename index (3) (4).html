@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صراع العناصر</title>
+<meta name="claude:search" content="لعبة أوراق استراتيجية بالعربية بين فريقين من لاعب إلى أربعة. تختار ورقة عنصر سراً، وتجمع النقاط لترقية أوراقك وشراء الهجينة.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef6;--pn:#fff;--tx:#17203a;--ac:#5b3fd1;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a2e;--pn:#212a47;--tx:#eef1fb;--ac:#a992ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141a2e;--pn:#212a47;--tx:#eef1fb;--ac:#a992ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Tajawal,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:.6rem 0}h1{font-size:2.4rem}
+button,input{font:inherit;border-radius:10px;border:2px solid var(--ac);padding:.5rem .9rem;background:var(--pn);color:var(--tx)}
+button{cursor:pointer}button.go{background:var(--ac);color:var(--bg);font-weight:700}button:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.card{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;align-items:center;border:4px solid #0003;border-radius:14px;color:#fff;font:1.2rem Lalezar,sans-serif;text-shadow:0 1px 3px #000a;padding:.2rem}
+.card b{font-size:2.2rem;font-weight:400}.card.on{outline:4px solid var(--ac)}.card.gold{border-color:#ffcc33;box-shadow:0 0 14px #ffcc33}
+.sk1 .card:not(.gold){border-color:#ff5a1f}.sk2 .card:not(.gold){border-color:#4de1ff}
+.box{background:var(--pn);border-radius:12px;padding:.7rem;margin:.6rem 0}.score{font:2rem Lalezar,sans-serif;text-align:center}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:center;text-align:center}
+.side{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0}.side b{overflow-wrap:anywhere}
+.vs .card{width:7rem;max-width:100%;opacity:1;animation:flip .4s}.vs .win .card{transform:scale(1.06);box-shadow:0 0 0 4px var(--ac)}
+.card.none{background:#667}.vs strong{font:1.6rem Lalezar,sans-serif}.res{font-size:1.4rem}
+@keyframes flip{from{rotate:y 90deg}}@media(prefers-reduced-motion:reduce){.vs .card{animation:none}}
+header{display:flex;align-items:center;gap:.6rem}header h2{margin:0}
+.av{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font:1.4rem Lalezar,sans-serif}
+.coin{margin-inline-start:auto;background:var(--pn);border:2px solid #d9a514;border-radius:99px;padding:.2rem .8rem;font-weight:700}
+.logo{text-align:center;font-size:3.2rem;margin:.8rem 0 0}.orbs{display:flex;justify-content:center;gap:.5rem;margin-bottom:1rem}
+.orbs span{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;border:3px solid #fff5}
+.play{display:block;width:100%;margin:.6rem 0;padding:.8rem;border:0;border-bottom:6px solid #0005;border-radius:18px;color:#fff;background:linear-gradient(120deg,#d8401c,#7a2fc4)}
+.play.alt{background:linear-gradient(120deg,#1769d1,#23823f)}.play b{display:block;font:1.7rem Lalezar,sans-serif}
+.wide{width:100%;text-align:center}.two,nav{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+nav{grid-template-columns:repeat(3,1fr)}nav button{border-width:0;border-bottom:4px solid var(--ac);padding:.7rem}nav i{display:block;font-size:2rem;font-style:normal}
+.link{display:block;margin:auto;border:0;background:none;text-decoration:underline;opacity:.7}
+.shop>div{display:flex;flex-direction:column;gap:.3rem}.shop .card{opacity:1;width:100%}
+.prev1 .card{border-color:#ff5a1f!important}.prev2 .card{border-color:#4de1ff!important}
+.wheelbox{width:min(19rem,100%);margin:1rem auto;text-align:center;direction:ltr}.pin{font-size:2rem;color:var(--ac);line-height:1}
+#wheel{position:relative;aspect-ratio:1;border-radius:50%;border:8px solid #d9a514;transition:rotate 4s cubic-bezier(.15,.8,.15,1);background:conic-gradient(#1769d1 0 60deg,#d8401c 0 120deg,#23823f 0 180deg,#8a5a2b 0 240deg,#b58900 0 300deg,#7a2fc4 0)}
+#wheel span{position:absolute;inset:0;padding-top:12%;color:#fff;font:1.6rem Lalezar,sans-serif}
+.mid{justify-content:center}
+</style></head><body><main id="app">جارٍ التحميل…</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const E={w:['الماء','💧','#1769d1'],f:['النار','🔥','#d8401c'],o:['الخشب','🌳','#23823f'],s:['التراب','⛰️','#8a5a2b'],z:['البرق','⚡','#b58900']};
+const BEAT={w:'fs',f:'oz',o:'sw',s:'zf',z:'wo'};
+const HN={ws:'الطين',wf:'البخار'};
+const COST=[0,40,80,150,250];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let me=load('ec-me'),db=null,code=null,room=null,players={},seen={},unsub=[],view='home',msg='',turnAt={},queue=Promise.resolve(),mine=null,hbN=0;
+let pid;try{pid=sessionStorage.getItem('ec-pid')}catch(e){}
+if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('ec-pid',pid)}catch(e){}}
+const save=()=>{try{localStorage.setItem('ec-me',JSON.stringify(me))}catch(e){}};
+const newMe=n=>({n,pts:0,cards:['w','f','o','s','z','w'].map(c=>({c,l:1})),deck:[0,1,2,3,4,5],skins:[],skin:0,day:'',disc:0,paid:[]});
+const cname=c=>c.length>1?HN[c]:E[c][0];
+function card(x,attr='',cls=''){const a=E[x.c[0]],b=E[x.c[1]||x.c[0]];
+return `<button class="card ${x.l==5?'gold':''} ${cls}" style="background:linear-gradient(160deg,${a[2]} 45%,${b[2]} 55%)" ${attr}><b>${a[1]}${x.c[1]?b[1]:''}</b>${cname(x.c)}<small>مستوى ${x.l}</small></button>`}
+const btn=(a,t,c='',d=false)=>`<button class="${c}" data-a="${a}" ${d?'disabled':''}>${t}</button>`;
+const write=fn=>queue=queue.then(fn).catch(e=>{msg='تعذّر الاتصال: تأكد من تسجيل دخولك وأن لديك صلاحية اللعب';render()});
+
+const ids=t=>Object.keys(players).filter(i=>players[i].t==t).sort();
+const alive=i=>seen[i]&&Date.now()-seen[i].at<15000;
+const boss=()=>Object.keys(players).filter(alive).sort()[0]==pid;
+
+async function enter(c,team,create,rand){
+ if(!db){msg='اللعب أونلاين غير متاح هنا. افتح الرابط وأنت مسجّل الدخول.';return render()}
+ try{const ref=db.doc('rooms/'+c),s=await ref.get();
+ if(create){await ref.set({st:'wait',rand:!!rand,ts:Date.now(),g:null})}
+ else if(!s.exists||s.data().st!='wait'){msg='الغرفة غير موجودة أو بدأت';return render()}
+ const list=await db.collection('rooms/'+c+'/players').get();
+ if(list.docs.filter(d=>d.data().t==team).length>=4){msg='هذا الفريق مكتمل';return render()}
+ code=c;view='room';msg='';players={};seen={};turnAt={};
+ mine={n:me.n,t:team,deck:me.deck.map(i=>me.cards[i]),hb:0,mv:null};
+ await ref.collection('players').doc(pid).set(mine);
+ unsub=[ref.onSnapshot(s=>{room=s.exists?s.data():null;reward();render()}),
+ ref.collection('players').onSnapshot(q=>{players={};q.docs.forEach(d=>{const p=d.data();players[d.id]=p;if(!seen[d.id])seen[d.id]={hb:p.hb,at:Date.now()};else if(seen[d.id].hb!=p.hb)seen[d.id]={hb:p.hb,at:Date.now()}});render()})];
+ }catch(e){msg='تعذّر دخول الغرفة، حاول مرة ثانية';render()}
+}
+const sync=()=>{const c=code,d={...mine};write(()=>db.doc('rooms/'+c+'/players/'+pid).set(d))};
+function leave(){if(!code)return;const c=code;unsub.forEach(u=>u());code=room=null;view='home';write(()=>db.doc('rooms/'+c+'/players/'+pid).delete());render()}
+
+function start(){const a=ids('A').length,b=ids('B').length;if(!a||!b)return;
+ const g={r:1,n:a==b&&a<4?6:Math.max(a,b),sc:{A:0,B:0},used:{},tried:{A:[],B:[]},pick:{A:null,B:null},bonus:{},last:'',win:''};
+ commit({...room,st:'play',g})}
+function commit(r){room=r;write(()=>db.doc('rooms/'+code).set(r));render()}
+const turnOf=(g,t)=>{const m=ids(t);for(let k=0;k<m.length;k++){const i=m[(g.r-1+k)%m.length];if(alive(i)&&!g.tried[t].includes(i)&&(g.used[i]||[]).length<6)return i}return null};
+const key=(g,t)=>[g.r,t,g.tried[t].length].join('-');
+const duel=(a,b)=>{let v=0;for(const x of a.c)for(const y of b.c)v+=BEAT[x].includes(y)?1:BEAT[y].includes(x)?-1:0;return Math.sign(v)||Math.sign(a.l-b.l)};
+const gone={};
+function referee(){
+ if(!room||!boss())return;
+ if(room.st=='wait'){if(room.rand&&ids('A').length&&ids('B').length)start();return}
+ if(room.st!='play')return;
+ const g=JSON.parse(JSON.stringify(room.g));let changed=false;
+ for(const t of 'AB'){const o=t=='A'?'B':'A';
+  if(!ids(t).some(alive)){gone[t]=gone[t]||Date.now();if(Date.now()-gone[t]>30000){g.win=o;g.last='انسحب الفريق الثاني بالكامل';return commit({...room,st:'end',g})}return}
+  gone[t]=0;
+  if(g.pick[t])continue;
+  const i=turnOf(g,t);
+  if(!i){g.pick[t]={none:1};changed=true;continue}
+  const k=key(g,t),mv=players[i].mv;turnAt[k]=turnAt[k]||Date.now();
+  if(mv&&mv.k==code+k&&!(g.used[i]||[]).includes(mv.i)){g.pick[t]={p:i,i:mv.i,card:players[i].deck[mv.i]};changed=true}
+  else if(Date.now()-turnAt[k]>16000){g.tried[t].push(i);changed=true}
+ }
+ const{A,B}=g.pick;
+ if(A&&B){
+  const v=A.none?(B.none?0:-1):B.none?1:duel(A.card,B.card),w=v>0?'A':v<0?'B':'';
+  if(w){g.sc[w]++;const p=g.pick[w];if(p.card&&p.card.l==5)g.bonus[p.p]=(g.bonus[p.p]||0)+5}
+  for(const x of[A,B])if(!x.none)(g.used[x.p]=g.used[x.p]||[]).push(x.i);
+  const side=x=>x.none?{n:'',x:null}:{n:players[x.p]?.n||'لاعب',x:x.card};
+  g.last={A:side(A),B:side(B),w};
+  g.pick={A:null,B:null};g.tried={A:[],B:[]};g.r++;changed=true;
+  const tie=g.sc.A==g.sc.B;
+  if(g.r>g.n&&(!tie||g.r>g.n+3)){g.win=tie?'-':g.sc.A>g.sc.B?'A':'B';return commit({...room,st:'end',g})}
+  if(g.r>g.n)g.used={};
+ }
+ if(changed)commit({...room,g});
+}
+function reward(){if(!room||room.st!='end'||me.paid.includes(code+room.ts))return;
+ const g=room.g;me.paid=[...me.paid.slice(-20),code+room.ts];
+ me.pts+=(g.win=='-'?15:g.win==mine.t?30:10)+(g.bonus[pid]||0);save()}
+setInterval(()=>{if(!code)return;if(++hbN%4==0){mine.hb++;sync()}referee();const el=$('#clock');if(el){const k=el.dataset.k;turnAt[k]=turnAt[k]||Date.now();el.textContent=Math.max(0,15-Math.floor((Date.now()-turnAt[k])/1000))}},1000);
+
+function versus(l){if(!l)return'';if(typeof l=='string')return`<p class="box">${esc(l)}</p>`;
+ const col=t=>{const p=l[t];return`<div class="side ${l.w==t?'win':''}"><b>${p.x?esc(p.n):t=='A'?'الفريق الأول':'الفريق الثاني'}</b>${p.x?card(p.x,'disabled'):'<div class="card none">لم يلعب</div>'}<small>${t=='A'?'الفريق الأول':'الفريق الثاني'}</small></div>`};
+ return`<div class="box"><div class="vs">${col('A')}<strong>ضد</strong>${col('B')}</div><div class="score res">${l.w?'النقطة للفريق '+(l.w=='A'?'الأول':'الثاني'):'تعادل'}</div></div>`}
+function render(){
+ app.className='sk'+(me?me.skin:0);
+ const m=msg?`<p class="box">${esc(msg)}</p>`:'';
+ if(!me){if(!$('#name'))app.innerHTML=`<h1>صراع العناصر</h1><p>اكتب اسمك وادخل، بدون بريد.</p><div class="row"><input id="name" maxlength="16" placeholder="اسم اللاعب">${btn('login','دخول','go')}</div>`;return}
+ if(view=='home'){const typed=$('#code')?.value||'';
+  app.innerHTML=`<header><div class="av">${esc([...me.n][0])}</div><b>${esc(me.n)}</b><span class="coin">🪙 ${me.pts}</span></header>
+  <h1 class="logo">صراع العناصر</h1><div class="orbs">${Object.values(E).map(e=>`<span style="background:${e[2]}">${e[1]}</span>`).join('')}</div>${m}
+  <button class="play" data-a="random"><b>⚔️ العب الآن</b><small>خصم عشوائي 1 ضد 1</small></button>
+  <button class="play alt" data-a="create"><b>🛡️ أنشئ فريقاً</b><small>حتى 4 ضد 4</small></button>
+  <div class="box"><input id="code" class="wide" maxlength="4" value="${esc(typed)}" placeholder="رمز الغرفة"><div class="two">${btn('joinA','الفريق الأول')}${btn('joinB','الفريق الثاني')}</div></div>
+  <nav>${[['cards','🃏','أوراقي'],['shop','🛒','المتجر'],['wheel','🎡','العجلة']].map(x=>`<button data-a="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('')}</nav>
+  <details class="box"><summary>من يغلب من؟</summary>${Object.keys(E).map(k=>`${E[k][1]} ${E[k][0]} يغلب ${[...BEAT[k]].map(x=>E[x][0]).join(' و')}`).join('<br>')}</details>
+  <button class="link" data-a="wipe">حذف حسابي</button>`;return}
+ if(view=='wheel'){const used=me.day==new Date().toDateString();
+  app.innerHTML=`<h2>عجلة النقاط</h2>${m}<div class="wheelbox"><div class="pin">▼</div><div id="wheel" style="rotate:${angle}deg">${PRIZE.map((p,i)=>`<span style="rotate:${i*60+30}deg">${p[0]}</span>`).join('')}</div></div>
+  <div class="row mid">${btn('spin',used?'ارجع غداً':'أدر العجلة','go',used)}${btn('home','رجوع')}</div>`;return}
+ if(view=='cards'){app.innerHTML=`<h2>أوراقي</h2><p>${me.pts} نقطة. المختارة ${me.deck.length} من 6.</p>${m}<div class="cards">${me.cards.map((x,i)=>`<div>${card(x,`data-a="pick" data-i="${i}"`,me.deck.includes(i)?'on':'')}${x.l<5?`<button data-a="up" data-i="${i}">رقِّ: ${Math.ceil(COST[x.l]*(me.disc?.5:1))}</button>`:'أقصى مستوى'}</div>`).join('')}</div><div class="row">${btn('home','رجوع','go')}</div>`;return}
+ if(view=='shop'){app.innerHTML=`<header><h2>المتجر</h2><span class="coin">🪙 ${me.pts}</span></header>${m}<div class="cards shop">${['w','f','o','s','z','ws','wf'].map(c=>`<div>${card({c,l:1},'disabled')}<button data-a="buy" data-c="${c}">🪙 ${c[1]?150:70}</button></div>`).join('')}</div><h2>الإطارات</h2><div class="cards shop">${[1,2].map(n=>`<div class="prev${n}">${card({c:n==1?'f':'z',l:1},'disabled')}<button data-a="skin${n}">${me.skins.includes(n)?(me.skin==n?'مفعّل ✓':'استخدم'):'🪙 100'}</button></div>`).join('')}</div><div class="row">${btn('home','رجوع','go')}</div>`;return}
+ if(!room)return;
+ const team=(t,n)=>`<div class="box"><b>${n}</b>: ${ids(t).map(i=>esc(players[i].n)+(alive(i)?'':' (غير متصل)')).join('، ')||'لا أحد'}</div>`;
+ const head=team('A','الفريق الأول')+team('B','الفريق الثاني'),g=room.g;
+ if(room.st=='wait'){app.innerHTML=`<h2>${room.rand?'ننتظر خصماً…':'رمز الغرفة: '+esc(code)}</h2>${m}${head}<div class="row">${!room.rand&&boss()?btn('start','ابدأ المباراة','go',!ids('A').length||!ids('B').length):''}${btn('leave','خروج')}</div>`;return}
+ const score=`<div class="score">الأول ${+g.sc.A} : ${+g.sc.B} الثاني</div>`;
+ if(room.st=='end'){app.innerHTML=`<h1>${g.win=='-'?'تعادل':g.win==mine.t?'فاز فريقك':'خسر فريقك'}</h1>${score}${versus(g.last)}<p>رصيدك ${me.pts} نقطة</p>${btn('leave','رجوع للرئيسية','go')}`;return}
+ const t=mine.t,i=g.pick[t]?null:turnOf(g,t),k=key(g,t),my=i==pid,sent=mine.mv&&mine.mv.k==code+k;
+ app.innerHTML=`${score}<p>${g.r>g.n?'جولة حاسمة':`الجولة ${+g.r} من ${+g.n}`}</p>${versus(g.last)}
+ <h2>${g.pick[t]?'ننتظر الفريق الثاني':my?(sent?'تم الاختيار':'دورك، اختر ورقة'):'دور '+esc(players[i]?.n||'زميلك')} ${i?`<span id="clock" data-k="${k}"></span>`:''}</h2>
+ <div class="cards">${mine.deck.map((x,n)=>card(x,`data-a="play" data-i="${n}" ${!my||sent||(g.used[pid]||[]).includes(n)?'disabled':''}`,sent&&mine.mv.i==n?'on':'')).join('')}</div>${head}${btn('leave','خروج من المباراة')}`;
+ const el=$('#clock');if(el&&turnAt[k])el.textContent=Math.max(0,15-Math.floor((Date.now()-turnAt[k])/1000));
+}
+const newCode=()=>Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');
+const pay=n=>{if(me.pts<n){msg='نقاطك لا تكفي';return false}me.pts-=n;return true};
+let sure=false,spinning=false,angle=0;
+const PRIZE=[['20',20],['خصم','disc'],['50',50],['ورقة','card'],['30',30],['100',100]];
+app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;msg='';
+ if(a=='login'){const n=$('#name').value.trim();if(!n)return;me=newMe(n);save();app.innerHTML=''}
+ else if(a=='wipe'){if(!sure){sure=true;msg='سيُحذف اسمك ونقاطك وأوراقك. اضغط «حذف حسابي» مرة ثانية للتأكيد.'}else{try{localStorage.removeItem('ec-me')}catch(x){}me=null;sure=false}}
+ else if(a=='home'){view='home'}
+ else if(a=='cards'||a=='shop')view=a;
+ else if(a=='create'||a=='random'||a=='joinA'||a=='joinB'){
+  if(me.deck.length!=6)msg='اختر 6 أوراق من «أوراقي» أولاً';
+  else if(a=='create')return enter(newCode(),'A',true);
+  else if(a=='random'){let f=null;try{f=(await db.collection('rooms').where('st','==','wait').get()).docs.find(d=>d.data().rand&&Date.now()-d.data().ts<60000)}catch(x){}return f?enter(f.id,'B'):enter(newCode(),'A',true,true)}
+  else{const c=$('#code').value.trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(c))return enter(c,a.slice(4));msg='اكتب رمز الغرفة (4 خانات)'}}
+ else if(a=='start')return start();
+ else if(a=='leave')return leave();
+ else if(a=='play'){mine.mv={k:code+key(room.g,mine.t),i};sync()}
+ else if(a=='pick'){const d=me.deck,x=d.indexOf(i);if(x>=0)d.splice(x,1);else if(d.length<6)d.push(i);else msg='ألغِ ورقة قبل اختيار غيرها';save()}
+ else if(a=='up'){const c=me.cards[i];if(pay(Math.ceil(COST[c.l]*(me.disc?.5:1)))){c.l++;me.disc=0;save()}}
+ else if(a=='buy'){const c=b.dataset.c;if(pay(c[1]?150:70)){me.cards.push({c,l:1});save();msg='أضيفت إلى «أوراقي»'}}
+ else if(a.startsWith('skin')){const s=+a[4];if(me.skins.includes(s)||pay(100)){if(!me.skins.includes(s))me.skins.push(s);me.skin=s;save();msg='تم تفعيل الإطار'}}
+ else if(a=='wheel')view='wheel';
+ else if(a=='spin'){if(spinning||me.day==new Date().toDateString())return;spinning=true;b.disabled=true;
+  const k=Math.floor(Math.random()*6),p=PRIZE[k][1];let won;me.day=new Date().toDateString();
+  if(p=='disc'){me.disc=1;won='خصم 50% على ترقيتك القادمة'}else if(p=='card'){const c='wfosz'[Math.floor(Math.random()*5)];me.cards.push({c,l:1});won='ربحت ورقة '+cname(c)}else{me.pts+=p;won=`ربحت ${p} نقطة`}
+  save();angle=1800-(k*60+30);$('#wheel').style.rotate=angle+'deg';document.querySelectorAll('[data-a=home]').forEach(x=>x.disabled=true);
+  setTimeout(()=>{spinning=false;msg='🎉 '+won;render()},4200);return}
+ render()};
+render();
+// الصق هنا إعدادات مشروعك من Firebase
+const firebaseConfig={apiKey:"AIzaSyB8SX1FN6U02bM272I94ANjiKstwT30X2U",authDomain:"elemental-clash-821b2.firebaseapp.com",projectId:"elemental-clash-821b2",appId:"1:489260059279:web:340e05d4e6184eb68fbefa"};
+if(firebaseConfig.projectId&&window.firebase){firebase.initializeApp(firebaseConfig);db=firebase.firestore()}
+</script></body></html>
