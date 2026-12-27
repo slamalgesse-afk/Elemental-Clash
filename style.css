@@ -33,3 +33,6 @@ nav{grid-template-columns:repeat(4,1fr)}nav button{border-width:0;border-bottom:
 #wheel span{position:absolute;inset:0;padding-top:12%;color:#fff;font:1.6rem Lalezar,sans-serif}
 .mid{justify-content:center}
 .rank{display:flex;gap:.6rem;align-items:center}.rank span{flex:1;overflow-wrap:anywhere}.mineRow{outline:3px solid var(--ac)}
+.art{width:1em;height:1em;vertical-align:middle;filter:drop-shadow(0 2px 3px #0007)}
+.card b{font-size:3.6rem;line-height:1.2;display:flex;justify-content:center}.card b .art+.art{margin-inline-start:-.15em}
+.card b:has(.art+.art){font-size:2.4rem}.box .art{font-size:1.5rem}.orbs .art{font-size:1.8rem}
