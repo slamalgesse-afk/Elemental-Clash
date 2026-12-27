@@ -12,6 +12,7 @@ app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=
   else if(a=='create')return enter(newCode(),'A',true);
   else if(a=='random'){if(busy)return;view='loading';render();const f=db&&await findRandom();return f&&await claim(f)?enter(f,'B'):enter(newCode(),'A',true,true)}
   else{const c=$('#code').value.trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(c))return enter(c,a.slice(4));msg='اكتب رمز الغرفة (4 خانات)'}}
+ else if(a.startsWith('bot'))botClick(a,i);
  else if(a=='start')return start();
  else if(a=='leave')return leave();
  else if(a=='play'){mine.mv={k:code+key(room.g,mine.t),i};sync()}
