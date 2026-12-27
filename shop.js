@@ -17,7 +17,7 @@ app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=
  else if(a=='play'){mine.mv={k:code+key(room.g,mine.t),i};sync()}
  else if(a=='pick'){const d=me.deck,x=d.indexOf(i);if(x>=0)d.splice(x,1);else if(d.length<6)d.push(i);else msg='ألغِ ورقة قبل اختيار غيرها';save()}
  else if(a=='up'){const c=me.cards[i];if(pay(Math.ceil(COST[c.l]*(me.disc?.5:1)))){c.l++;me.disc=0;save()}}
- else if(a=='buy'){const c=b.dataset.c;if(pay(c[1]?150:70)){me.cards.push({c,l:1});save();msg='أضيفت إلى «أوراقي»'}}
+ else if(a=='buy'){const c=b.dataset.c;if(pay(price(c))){me.cards.push({c,l:1});save();msg='أضيفت إلى «أوراقي»'}}
  else if(a.startsWith('skin')){const s=+a[4];if(me.skins.includes(s)||pay(100)){if(!me.skins.includes(s))me.skins.push(s);me.skin=s;save();msg='تم تفعيل الإطار'}}
  else if(a=='wheel')view='wheel';
  else if(a=='rank'){view='rank';loadTop()}
